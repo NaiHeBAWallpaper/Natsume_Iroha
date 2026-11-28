@@ -43,7 +43,8 @@ const subtitleLocales = {
 	Chinese: 'zh-Hans',
 	TraditionalChinese: 'zh-Hant',
 	Japanese: 'ja',
-	Korean: 'ko'
+	Korean: 'ko',
+	Thai: 'th'
 };
 
 const CHARACTER = 'CH0156';
@@ -58,35 +59,36 @@ const AUDIO_DETAIL = [
 	{
 		dialog: {
 			Japanese: [
-				"ふふっ、中々悪くない場所だと思いませんか"
+				"ふふっ、中々悪くない場所だと思いませんか。"
 			],
 			English: [
-				"Heehee, not bad, right?"
+				"Heehee, not a bad place, right?"
 			],
 			Chinese: [
-				"嘿嘿，难道不觉得这里是个很不错的地方吗"
+				"嘿嘿，这地方是不是很不错？"
 			],
 			TraditionalChinese: [
 				"呵呵，不覺得這裡很不錯嗎？"
 			],
 			Korean: [
 				"후후, 제법 나쁘지 않은 곳이지요?"
-			]
+			],
+			Thai: ["ฮิฮิ เป็นสถานที่... ที่ใช้ได้เลยใช่มั้ยคะ?"]
 		}
 	},
 	{
 		dialog: {
 			Japanese: [
-				"このふかふかな座布団、揃えられた幾つものおやつ",
-				"さらには本やゲームまでたくさん"
+				"このふかふかな座布団、揃えられた幾つものおやつ。",
+				"さらには本やゲームまでたくさん。"
 			],
 			English: [
-				"Look at this fluffy cushion! This perfect arrangement of diverse snacks",
-				"And a plethora of books and games"
+				"Look at this fluffy cushion! This perfect arrangement of diverse snacks...",
+				"And a plethora of books and games."
 			],
 			Chinese: [
-				"这松松软软的布垫，种类丰富的零食",
-				"还有一堆书和游戏"
+				"这软软的坐垫，摆得整整齐齐的零食。",
+				"再加上一堆书和游戏。"
 			],
 			TraditionalChinese: [
 				"這鬆軟的坐墊，品項齊全的各種零嘴。",
@@ -95,7 +97,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"이 푹신푹신한 방석, 가지런히 놓인 여러 간식들.",
 				"거기다 책과 게임까지 잔뜩."
-			]
+			],
+			Thai: ["หมอนอิงสุดนุ่มกับขนม มากมายที่เตรียมเอาไว้","นอกจากนี้ก็ยังมีหนังสือ กับเกมต่างๆ อยู่เต็มไปหมด"]
 		}
 	},
 	{
@@ -107,14 +110,15 @@ const AUDIO_DETAIL = [
 				"It's my very own hideout. I'm pretty proud of it. What do you think?"
 			],
 			Chinese: [
-				"这就是我引以为傲，且只属于我自己的休息区。感觉如何？"
+				"这就是，我引以为傲的专属休息空间。老师觉得怎么样？"
 			],
 			TraditionalChinese: [
 				"這就是我，引以為傲的專屬休息空間。你覺得如何啊？"
 			],
 			Korean: [
 				"저만의, 제가 자랑하는 쉼터라구요. 어떠신가요?"
-			]
+			],
+			Thai: ["ที่นี่เป็นฐานลับของฉัน... ที่ฉันภูมิใจมากเลยค่ะ คุณครูคิดว่ายังไงคะ?"]
 		}
 	},
 	{
@@ -126,14 +130,15 @@ const AUDIO_DETAIL = [
 				"Heehee. Go on, compliment me more! I'm all ears."
 			],
 			Chinese: [
-				"嘿嘿，如果被震撼到了的话，再多夸夸我也可以的哦"
+				"哼哼，再多点感慨，多夸夸我也行哦？"
 			],
 			TraditionalChinese: [
 				"哼哼，老師可以再多佩服我一點，再多稱讚我一點唷？"
 			],
 			Korean: [
 				"후후, 좀 더 감탄하고, 칭찬하셔도 좋다구요?"
-			]
+			],
+			Thai: ["ฮิฮิ คุณครูจะชื่นชม... แล้วพูดชมฉันเยอะๆ ก็ได้นะคะ"]
 		}
 	},
 	{
@@ -147,8 +152,8 @@ const AUDIO_DETAIL = [
 				"Hm, Sensei?"
 			],
 			Chinese: [
-				"那么，既然成为共犯了的话，今天就一起偷偷懒吧？",
-				"呐，老师？"
+				"嗯~既然现在有了同伙，那今天也和往常一样去偷个懒吧？",
+				"怎么样~？老师~？"
 			],
 			TraditionalChinese: [
 				"那麼，既然今天有人陪我當共犯，那今天也像往常一樣盡情偷懶吧。",
@@ -157,7 +162,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"그럼 공범도 있겠다. 늘 그랬듯이 오늘도 땡땡이 쳐볼까요?",
 				"네~? 선생님?"
-			]
+			],
+			Thai: ["ตอนนี้เราเป็นผู้สมรู้ร่วมคิดกันแล้ว ถ้างั้นวันนี้พวกเรามาอู้งานด้วยกัน... เหมือนที่เคยทำดีมั้ยคะ? ","ว่ายังไงคะ~?  คุณครู...?"]
 		}
 	}
 ];
@@ -269,7 +275,7 @@ function playVoiceline() {
 			track.play().catch(finish);
 
 			if (dialogBox) {
-				textbox.textContent = dialog[window.selectedLanguage][index];
+				textbox.textContent = getSubtitleText(dialog, window.selectedLanguage, index);
 				textbox.style.opacity = 1;
 			}
 		},
@@ -439,6 +445,16 @@ function setMouse(event) {
 	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
 }
 
+function getSubtitleText(dialog, language, index) {
+	let text = dialog?.[language]?.[index];
+	if (text == null && language === 'Thai') {
+		language = 'English';
+		text = dialog?.[language]?.[index];
+	}
+	textbox.lang = subtitleLocales[language];
+	return text ?? "";
+}
+
 function updateSubtitleLanguage() {
 	let language = subtitleLanguagePreference;
 	if (language === 'auto') {
@@ -452,6 +468,8 @@ function updateSubtitleLanguage() {
 			language = 'Japanese';
 		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
 			language = 'Korean';
+		} else if (primary === 'th' || primary === 'thai') {
+			language = 'Thai';
 		} else {
 			language = 'English';
 		}
@@ -461,7 +479,7 @@ function updateSubtitleLanguage() {
 	window.selectedLanguage = language;
 	textbox.lang = subtitleLocales[language];
 	const clip = currentTracks.at(-1);
-	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
+	if (dialogBox && clip) textbox.textContent = getSubtitleText(clip.dialog, language, clip.index);
 }
 
 function init() {

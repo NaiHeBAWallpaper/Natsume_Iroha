@@ -1,3 +1,5 @@
+![Natsume Iroha wallpaper preview](assets/loading.jpg)
+
 # Natsume Iroha
 
 A Blue Archive web wallpaper for Wallpaper Engine.
